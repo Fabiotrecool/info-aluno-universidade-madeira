@@ -1,0 +1,86 @@
+:root {
+    --uma-blue: #0076a5;
+    --bg-gray: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #333;
+}
+
+/* Modo Escuro (Requisito 0.5 val) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-gray: #fdfdfd;
+        --card-bg: #ffffff;
+        --text: #1c1b1b;
+    }
+}
+
+body { font-family: Arial, sans-serif; margin: 0; background-color: var(--bg-gray); color: var(--text); }
+
+/* --- Layout Dashboard (Grid) --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+header {
+    grid-column: span 2;
+    background-color: var(--uma-blue);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+aside { background-color: #eeeeee; border-right: 1px solid #ddd; }
+aside ul { list-style: none; padding: 0; margin: 0; }
+aside a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid #ccc;
+    transition: all 0.3s ease;
+}
+aside a:hover { background-color: #ddd; padding-left: 30px; }
+
+.content { padding: 20px; }
+.card { background: var(--card-bg); border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f1f1f1; color: #333; }
+
+/* --- Rodapé --- */
+footer {
+    grid-column: span 2;
+    text-align: center;
+    padding: 15px;
+    background: #ddd;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+/* --- Estilo Login e Erro (Branco com Borda Azul) --- */
+.login-body { 
+    display: flex; justify-content: center; align-items: center; height: 100vh; 
+    background-color: var(--bg-gray);
+}
+.login-box { 
+    background: #42a6f7; border: 2px solid var(--uma-blue); padding: 40px; 
+    width: 350px; text-align: center; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.login-box h1 { color: var(--uma-blue); font-size: 1.4rem; }
+.login-box input { 
+    width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; 
+}
+.login-box button { 
+    width: 100%; padding: 10px; background: var(--uma-blue); color: white; border: none; cursor: pointer; border-radius: 4px; margin-top: 10px;
+}
+.login-msg { font-size: 0.75rem; color: #666; margin: 15px 0; }
+.recover { text-decoration: none; color: var(--uma-blue); font-size: 0.85rem; }
+
+/* Validação Visual (1 val) */
+input:user-invalid { border: 2px solid #f54c4c !important; }
+input:user-valid { border: 2px solid #2ecc71 !important; }
